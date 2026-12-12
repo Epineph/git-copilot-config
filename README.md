@@ -1,10 +1,11 @@
 # git-copilot-config
 
-Guidance for choosing GitHub Copilot chat models in the CLI, VS Code, and
-optionally Neovim:
+Guidance for choosing or configuring AI chat models in Copilot CLI, VS Code,
+IntelliJ IDEA, Neovim, Sublime Text, and Geany:
 
 - [Plan](plan.md)
 - [Client configuration guide](skills.md)
 
-Each client manages its own model selection. There is no documented shared
-setting in this repository that automatically overrides all three.
+Settings are client- or plugin-specific. Sublime's Copilot plugin does not
+document a model selector, and the Geany plugin covered here uses a separate
+AI backend rather than GitHub Copilot.
