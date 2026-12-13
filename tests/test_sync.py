@@ -97,3 +97,28 @@ class SyncTests(unittest.TestCase):
     self.assertIn("ambiguous", error.stderr)
     self.assertEqual(codex.read_text(), damaged)
     self.assertEqual(copilot.read_bytes(), before)
+
+  def test_extra_targets_from_toml(self):
+    posit = self.home / ".posit/assistant/AGENTS.md"
+    self.config.write_text(
+      'instructions = "Shared text."\n'
+      'extra_targets = ["~/.posit/assistant/AGENTS.md"]\n'
+    )
+    self.sync("--apply")
+    for path in (posit, self.home / ".codex/AGENTS.md"):
+      self.assertEqual(path.read_text().count("Shared text."), 1)
+
+    posit.unlink()
+    other = self.home / "other.md"
+    self.sync("--target", other, "--apply")
+    self.assertTrue(other.exists())
+    self.assertFalse(posit.exists())
+
+    self.config.write_text(
+      'instructions = "Shared text."\nextra_targets = ["relative/AGENTS.md"]\n'
+    )
+    before = (self.home / ".codex/AGENTS.md").read_bytes()
+    error = self.sync("--apply", check=False)
+    self.assertNotEqual(error.returncode, 0)
+    self.assertIn("absolute", error.stderr)
+    self.assertEqual((self.home / ".codex/AGENTS.md").read_bytes(), before)

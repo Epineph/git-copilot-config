@@ -51,12 +51,52 @@ python3 sync-instructions.py \
   --target ../UserScripts/.github/copilot-instructions.md
 ```
 
-`--target` replaces the two default destinations and may be repeated. Add
-`--apply` only when ready. Do not point it at JSON, Lua, or IDE settings files;
-changing a filename does not give a plugin instruction support.
+`--target` replaces all default and `extra_targets` destinations and may be
+repeated. Add `--apply` only when ready. Do not point it at JSON, Lua, or IDE
+settings files; changing a filename does not give a plugin instruction support.
 
-Upstream: [Copilot CLI instruction locations][copilot] and
-[Codex instruction discovery][codex].
+## R, RStudio and radian
+
+The template's R section sets `=` assignment, two spaces, and respect for the
+project's lintr, styler, and renv settings. For the tools themselves:
+
+- **RStudio, native Copilot:** RStudio Desktop 2023.09+ has GitHub Copilot
+  completions (**Tools > Global Options > Assistant**). Posit's page does not
+  document an instruction file for it, so the template cannot reach it.
+- **RStudio, Posit Assistant (2026.04+):** its agent engines can run Codex
+  and Copilot CLI. It loads `~/.posit/assistant/AGENTS.md`, so enable the
+  commented `extra_targets` line in your personal `instructions.toml`, then
+  run the sync. The Codex engine has its **own** `CODEX_HOME`
+  (`~/.posit/assistant/engines/codex-agent`; `~/.codex` is rejected). A
+  ChatGPT login for it must be made there:
+
+  ```bash
+  CODEX_HOME="$HOME/.posit/assistant/engines/codex-agent" codex login
+  ```
+
+  Alternatively give the engine an OpenAI API key. Copilot CLI needs
+  `gh auth login` as the same user. Keep these credentials out of this
+  repository.
+- **RStudio terminal:** **Tools > Terminal** runs `copilot` and `codex` like
+  any shell, using the default instruction files above.
+- **radian in VS Code:** it is a separate Python-based R console, installed
+  with `pipx install radian` (Arch package `python-pipx`). With the R extension,
+  point `r.rterm.linux` at `radian`, keep `r.rpath.linux` on plain R, and set
+  `r.bracketedPaste` to `true`. The `codex-arch-kit` installer sets
+  `r.bracketedPaste` always, `r.rterm.linux` when its environment contains
+  radian, and `r.rpath.linux` when it finds R. Copilot and Codex work on R
+  files in VS Code independently of radian.
+
+Verify instruction loading in each tool with a prompt such as "List the active
+instruction files"; behavior is not guaranteed to match across clients.
+
+Upstream: [Copilot CLI instruction locations][copilot],
+[Codex instruction discovery][codex], [Posit Assistant memory][posit-memory],
+[Posit Assistant agent engines][posit-engines], and
+[RStudio Copilot][rstudio-copilot].
 
 [copilot]: https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-custom-instructions
 [codex]: https://developers.openai.com/codex/guides/agents-md/
+[posit-memory]: https://assistant.posit.co/docs/features/memory/index.html
+[posit-engines]: https://assistant.posit.co/docs/getting-started/agent-engines/index.html
+[rstudio-copilot]: https://docs.posit.co/ide/user/ide/guide/tools/copilot.html

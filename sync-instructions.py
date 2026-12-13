@@ -74,7 +74,8 @@ def main() -> None:
   parser.add_argument("--apply", action="store_true", help="write the preview")
   args = parser.parse_args()
   with args.config.open("rb") as stream:
-    body = tomllib.load(stream).get("instructions")
+    data = tomllib.load(stream)
+  body = data.get("instructions")
   if not isinstance(body, str) or not body.strip():
     raise ValueError(f"{args.config}: expected a non-empty 'instructions' string")
   if BEGIN in body or END in body:
@@ -82,9 +83,17 @@ def main() -> None:
 
   copilot = home_path("COPILOT_HOME", home / ".copilot")
   codex = home_path("CODEX_HOME", home / ".codex")
+  extras = data.get("extra_targets", [])
+  if not isinstance(extras, list) or not all(isinstance(e, str) for e in extras):
+    raise ValueError(f"{args.config}: 'extra_targets' must be a list of strings")
+  extra_paths = [Path(extra).expanduser() for extra in extras]
+  for path in extra_paths:
+    if not path.is_absolute():
+      raise ValueError(f"{path}: extra targets must be absolute or start with ~")
   targets = args.target or [
     copilot / "copilot-instructions.md",
     codex / "AGENTS.md",
+    *extra_paths,
   ]
   updates = {}
   for path in targets:

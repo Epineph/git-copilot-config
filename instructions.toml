@@ -25,4 +25,17 @@ instructions = '''
   and prefer `function name() { ...; }` for new Bash functions.
 - Format Python with Ruff, using the project's settings. Limit formatting to
   the files being changed. For Bash, use ShellCheck and shfmt where available.
+
+## R
+
+- Use `=` for assignment, two-space indentation, and the project's existing
+  lintr, styler, and renv settings. Do not run a formatter across unrelated
+  files.
+- Never silently transform data or change an analysis. State any proposed
+  change to the statistical method and why before making it.
 '''
+
+# Other readers of personal Markdown instructions. Uncomment to opt in. Paths
+# must be absolute or start with ~. Posit Assistant (RStudio 2026.04+ and
+# Positron) loads ~/.posit/assistant/AGENTS.md. It does not use ~/.codex.
+# extra_targets = ["~/.posit/assistant/AGENTS.md"]
