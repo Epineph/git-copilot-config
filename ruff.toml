@@ -1,0 +1,3 @@
+indent-width = 2
+line-length = 82
+target-version = "py311"

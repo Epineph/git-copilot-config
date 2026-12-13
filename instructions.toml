@@ -1,0 +1,28 @@
+# Personal defaults for both agents. Keep credentials and machine paths out.
+instructions = '''
+## Working in my repositories
+
+- Read the repository's own instructions and formatter settings first. Use
+  these personal defaults where the project does not specify another rule.
+- Keep each repository usable on its own. When a change involves a sibling
+  repository, name the dependency explicitly; do not assume a shared Git root.
+- Check the existing diff before editing. Preserve unrelated work, make the
+  smallest useful change, and run the checks that exercise it.
+
+## Arch Linux
+
+- Use pacman for official packages. If a package is AUR-only, say so and
+  show how to review the PKGBUILD before building it. Do not assume a
+  particular AUR helper is installed.
+- Distinguish suggesting a command from running it. Do not install packages
+  or change system configuration as a side effect of editing a project.
+
+## Bash and Python
+
+- Prefer two-space indentation and aim for 82 columns. Break lines where the
+  reader would naturally pause; keep a longer line if splitting obscures it.
+- In Bash, quote expansions, put command arguments in arrays when useful,
+  and prefer `function name() { ...; }` for new Bash functions.
+- Format Python with Ruff, using the project's settings. Limit formatting to
+  the files being changed. For Bash, use ShellCheck and shfmt where available.
+'''
